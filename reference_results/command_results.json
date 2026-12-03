@@ -1,0 +1,338 @@
+[
+  {
+    "command": [
+      "python",
+      "check_environment.py"
+    ],
+    "returncode": 0,
+    "stdout": "Python: 3.12.16\nInterpreter: <reader-venv>/bin/python\nPlatform: Linux-6.18.64-x86_64-with-glibc2.41\nnumpy: 2.3.5 (reference 2.3.5)\npandas: 2.2.3 (reference 2.2.3)\nscikit-learn: 1.8.0 (reference 1.8.0)\njoblib: 1.5.3 (reference 1.5.3)\nPillow: 13.0.0 (reference 13.0.0)\nDirect dependency versions match the recorded reference environment.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "test_area_policy_rejects_impossible_count (test_extensions.ExtensionTests.test_area_policy_rejects_impossible_count) ... ok\ntest_area_policy_retains_original_flag (test_extensions.ExtensionTests.test_area_policy_retains_original_flag) ... ok\ntest_high_score_wrong_label_can_escape_review (test_extensions.ExtensionTests.test_high_score_wrong_label_can_escape_review) ... ok\ntest_monitor_summary_reconciles_counts (test_extensions.ExtensionTests.test_monitor_summary_reconciles_counts) ... ok\ntest_monitor_summary_rejects_duplicate (test_extensions.ExtensionTests.test_monitor_summary_rejects_duplicate) ... ok\ntest_observation_join_preserves_missing_endpoint (test_extensions.ExtensionTests.test_observation_join_preserves_missing_endpoint) ... ok\ntest_observation_join_rejects_duplicate_endpoint (test_extensions.ExtensionTests.test_observation_join_rejects_duplicate_endpoint) ... ok\ntest_review_policy_rejects_invalid_scores (test_extensions.ExtensionTests.test_review_policy_rejects_invalid_scores) ... ok\ntest_review_queue_orders_more_negative_scores_first (test_extensions.ExtensionTests.test_review_queue_orders_more_negative_scores_first) ... ok\ntest_review_queue_rejects_bad_score (test_extensions.ExtensionTests.test_review_queue_rejects_bad_score) ... ok\ntest_weighted_mean_has_hand_calculated_denominator (test_extensions.ExtensionTests.test_weighted_mean_has_hand_calculated_denominator) ... ok\ntest_weighted_mean_rejects_nonpositive_count (test_extensions.ExtensionTests.test_weighted_mean_rejects_nonpositive_count) ... ok\ntest_extra_feature_and_impossible_entropy (test_projects.ClassifierTests.test_extra_feature_and_impossible_entropy) ... ok\ntest_fractional_counts_are_rejected (test_projects.ClassifierTests.test_fractional_counts_are_rejected) ... ok\ntest_persisted_named_classes (test_projects.ClassifierTests.test_persisted_named_classes) ... ok\ntest_split_is_disjoint_and_counts_match (test_projects.ClassifierTests.test_split_is_disjoint_and_counts_match) ... ok\ntest_imports_do_not_create_outputs (test_projects.CommandTests.test_imports_do_not_create_outputs) ... ok\ntest_existing_output_is_preserved (test_projects.CommonTests.test_existing_output_is_preserved) ... ok\ntest_hand_calculated_counts (test_projects.CommonTests.test_hand_calculated_counts) ... ok\ntest_invalid_binary_labels (test_projects.CommonTests.test_invalid_binary_labels) ... ok\ntest_invalid_units_are_rejected (test_projects.CommonTests.test_invalid_units_are_rejected) ... ok\ntest_json_replace_and_nonfinite_rejection (test_projects.CommonTests.test_json_replace_and_nonfinite_rejection) ... ok\ntest_missing_feature_is_rejected (test_projects.CommonTests.test_missing_feature_is_rejected) ... ok\ntest_non_numeric_feature_is_rejected (test_projects.CommonTests.test_non_numeric_feature_is_rejected) ... ok\ntest_nonfinite_values_are_rejected (test_projects.CommonTests.test_nonfinite_values_are_rejected) ... ok\ntest_undefined_ratio_is_explicit (test_projects.CommonTests.test_undefined_ratio_is_explicit) ... ok\ntest_cluster_numbers_do_not_define_order (test_projects.EventTests.test_cluster_numbers_do_not_define_order) ... ok\ntest_counts_and_daily_aggregation (test_projects.EventTests.test_counts_and_daily_aggregation) ... ok\ntest_html_does_not_load_external_resources (test_projects.EventTests.test_html_does_not_load_external_resources) ... ok\ntest_insufficient_distinct_groups (test_projects.EventTests.test_insufficient_distinct_groups) ... ok\ntest_invalid_severity_country_and_time (test_projects.EventTests.test_invalid_severity_country_and_time) ... ok\ntest_append_processes_only_new_rows (test_projects.MonitorTests.test_append_processes_only_new_rows) ... ok\ntest_changed_model_is_rejected (test_projects.MonitorTests.test_changed_model_is_rejected) ... ok\ntest_duplicate_identifiers_are_rejected (test_projects.MonitorTests.test_duplicate_identifiers_are_rejected) ... ok\ntest_missing_export_is_recreated (test_projects.MonitorTests.test_missing_export_is_recreated) ... ok\ntest_partial_csv_line_does_not_advance_state (test_projects.MonitorTests.test_partial_csv_line_does_not_advance_state) ... ok\ntest_restart_does_not_duplicate_rows (test_projects.MonitorTests.test_restart_does_not_duplicate_rows) ... ok\ntest_same_length_edit_is_detected (test_projects.MonitorTests.test_same_length_edit_is_detected) ... ok\ntest_truncation_preserves_committed_state (test_projects.MonitorTests.test_truncation_preserves_committed_state) ... ok\ntest_bad_dimensions_and_thresholds (test_projects.MotionTests.test_bad_dimensions_and_thresholds) ... ok\ntest_darker_change_uses_signed_arithmetic (test_projects.MotionTests.test_darker_change_uses_signed_arithmetic) ... ok\ntest_identical_frames_are_not_flagged (test_projects.MotionTests.test_identical_frames_are_not_flagged) ... ok\ntest_missing_input_frames_are_rejected (test_projects.MotionTests.test_missing_input_frames_are_rejected) ... ok\ntest_real_png_run_retains_lighting_false_alarm (test_projects.MotionTests.test_real_png_run_retains_lighting_false_alarm) ... ok\ntest_actual_loopback_connections_and_retest (test_projects.NetworkTests.test_actual_loopback_connections_and_retest) ... ok\ntest_external_targets_are_rejected_before_scanning (test_projects.NetworkTests.test_external_targets_are_rejected_before_scanning) ... ok\ntest_invalid_ports_and_timeout (test_projects.NetworkTests.test_invalid_ports_and_timeout) ... ok\ntest_keyword_hits_keep_line_context (test_projects.NetworkTests.test_keyword_hits_keep_line_context) ... ok\ntest_build_uses_separate_records_and_real_counts (test_projects.ResourceTests.test_build_uses_separate_records_and_real_counts) ... ok\ntest_saved_model_and_column_order (test_projects.ResourceTests.test_saved_model_and_column_order) ... ok\ntest_seed_is_repeatable (test_projects.ResourceTests.test_seed_is_repeatable) ... ok\ntest_training_labels_do_not_enter_features (test_projects.ResourceTests.test_training_labels_do_not_enter_features) ... ok\n\n----------------------------------------------------------------------\nRan 52 tests in 3.293s\n\nOK\n"
+  },
+  {
+    "command": [
+      "python",
+      "project01_resources.py",
+      "--output",
+      "<reference-run>/resource"
+    ],
+    "returncode": 0,
+    "stdout": "Training rows: 500; evaluation rows: 220\n{'rows': 220, 'tp': 20, 'fp': 7, 'fn': 0, 'tn': 193, 'precision': 0.7407407407407407, 'recall': 1.0, 'accuracy': 0.9681818181818181}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "project02_monitor.py",
+      "demo",
+      "--output",
+      "<reference-run>/monitor"
+    ],
+    "returncode": 0,
+    "stdout": "New rows: 3; total processed: 3\nNew rows: 3; total processed: 6\nNew rows: 0; total processed: 6\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "project03_motion.py",
+      "--output",
+      "<reference-run>/motion"
+    ],
+    "returncode": 0,
+    "stdout": "{'frames': 10, 'comparisons': 9, 'flagged_comparisons': 6, 'pixel_threshold': 25, 'min_pixels': 80, 'synthetic_input': True}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "project03_motion.py",
+      "--pixel-threshold",
+      "100",
+      "--output",
+      "<reference-run>/motion100"
+    ],
+    "returncode": 0,
+    "stdout": "{'frames': 10, 'comparisons': 9, 'flagged_comparisons': 5, 'pixel_threshold': 100, 'min_pixels': 80, 'synthetic_input': True}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "project03_motion.py",
+      "--min-pixels",
+      "1000",
+      "--output",
+      "<reference-run>/motion1000"
+    ],
+    "returncode": 0,
+    "stdout": "{'frames': 10, 'comparisons': 9, 'flagged_comparisons': 1, 'pixel_threshold': 25, 'min_pixels': 1000, 'synthetic_input': True}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "project04_events.py",
+      "--output",
+      "<reference-run>/events"
+    ],
+    "returncode": 0,
+    "stdout": "{'events': 72, 'countries': 6, 'days': 4, 'groups': {'Australia': 'higher', 'Brazil': 'higher', 'Canada': 'lower', 'Germany': 'middle', 'Japan': 'middle', 'USA': 'lower'}}\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "project05_file_features.py",
+      "--output",
+      "<reference-run>/features"
+    ],
+    "returncode": 0,
+    "stdout": "Training rows: 180; evaluation rows: 60\nAuthored-data accuracy: 0.833333\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "project06_local_lab.py",
+      "--output",
+      "<reference-run>/network"
+    ],
+    "returncode": 0,
+    "stdout": "     host  port    status  result_code\n127.0.0.1 59247 connected            0\n127.0.0.1 48351   refused          111\n     host  port    status  result_code\n127.0.0.1 59247   refused          111\n127.0.0.1 48351 connected            0\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "practice01_build.py"
+    ],
+    "returncode": 0,
+    "stdout": "Feature order: ['cpu_usage', 'memory_usage', 'network_in', 'network_out']\n   row_id  injected  flagged\ns6-r00000         0        0\ns6-r00001         0        0\ns6-r00002         0        0\ns6-r00003         0        0\ns6-r00004         1        1\nTraining rows: 60\nEvaluation rows: 5\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "practice02_build.py"
+    ],
+    "returncode": 0,
+    "stdout": "New rows: 3; total processed: 3\nFirst checkpoint: 3\nNew rows: 3; total processed: 6\nSecond checkpoint: 6\nNew rows: 0; total processed: 6\nThe temporary practice directory has been removed.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "practice03_build.py"
+    ],
+    "returncode": 0,
+    "stdout": "Changed positions: 1\nFlagged: True box: [1, 1, 1, 1]\n[[0 0 0]\n [0 1 0]\n [0 0 0]]\nAt threshold 31: 0 False\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "practice04_build.py"
+    ],
+    "returncode": 0,
+    "stdout": "Source rows: 72\nCountry total: 72\nDaily total: 72\nRelative labels: {1: 'lower', 2: 'middle', 0: 'higher'}\n  country  mean_severity relative_group\nAustralia       0.824083         higher\n   Brazil       0.755750         higher\n   Canada       0.169583          lower\n  Germany       0.477667         middle\n    Japan       0.520417         middle\n      USA       0.232167          lower\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "practice05_build.py"
+    ],
+    "returncode": 0,
+    "stdout": "Model class order: ['benign', 'malicious']\n  record_id     label prediction\nfeature-023 malicious  malicious\nfeature-058    benign     benign\nfeature-123 malicious  malicious\nThis small variant has different settings from the reference build.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "practice06_build.py"
+    ],
+    "returncode": 0,
+    "stdout": "2 INFO root folder selected\n3 WARN password omitted\nRejected before any connection: This beginner lab accepts IPv4 loopback addresses only.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "project02_monitor.py",
+      "init",
+      "--output",
+      "<reference-run>/monitor_manual"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "project02_monitor.py",
+      "poll",
+      "--output",
+      "<reference-run>/monitor_manual"
+    ],
+    "returncode": 0,
+    "stdout": "New rows: 3; total processed: 3\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "project02_monitor.py",
+      "append",
+      "--output",
+      "<reference-run>/monitor_manual"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "project02_monitor.py",
+      "poll",
+      "--output",
+      "<reference-run>/monitor_manual"
+    ],
+    "returncode": 0,
+    "stdout": "New rows: 3; total processed: 6\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "project02_monitor.py",
+      "poll",
+      "--output",
+      "<reference-run>/monitor_manual"
+    ],
+    "returncode": 0,
+    "stdout": "New rows: 0; total processed: 6\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "project02_monitor.py",
+      "watch",
+      "--polls",
+      "1",
+      "--interval",
+      "0.01",
+      "--output",
+      "<reference-run>/monitor_manual"
+    ],
+    "returncode": 0,
+    "stdout": "New rows: 0; total processed: 6\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "portfolio_extensions.py",
+      "--project",
+      "1",
+      "--run",
+      "<reference-run>/resource",
+      "--output",
+      "<reference-run>/extension01"
+    ],
+    "returncode": 0,
+    "stdout": "Extension results saved to <reference-run>/extension01\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "portfolio_extensions.py",
+      "--project",
+      "2",
+      "--run",
+      "<reference-run>/monitor",
+      "--output",
+      "<reference-run>/extension02"
+    ],
+    "returncode": 0,
+    "stdout": "Extension results saved to <reference-run>/extension02\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "portfolio_extensions.py",
+      "--project",
+      "3",
+      "--run",
+      "<reference-run>/motion",
+      "--output",
+      "<reference-run>/extension03"
+    ],
+    "returncode": 0,
+    "stdout": "Extension results saved to <reference-run>/extension03\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "portfolio_extensions.py",
+      "--project",
+      "4",
+      "--run",
+      "<reference-run>/events",
+      "--output",
+      "<reference-run>/extension04"
+    ],
+    "returncode": 0,
+    "stdout": "Extension results saved to <reference-run>/extension04\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "portfolio_extensions.py",
+      "--project",
+      "5",
+      "--run",
+      "<reference-run>/features",
+      "--output",
+      "<reference-run>/extension05"
+    ],
+    "returncode": 0,
+    "stdout": "Extension results saved to <reference-run>/extension05\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "python",
+      "portfolio_extensions.py",
+      "--project",
+      "6",
+      "--run",
+      "<reference-run>/network",
+      "--output",
+      "<reference-run>/extension06"
+    ],
+    "returncode": 0,
+    "stdout": "Extension results saved to <reference-run>/extension06\n",
+    "stderr": ""
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "host": "127.0.0.1",
+  "ports_observed": 2,
+  "before": [
+    "connected",
+    "refused"
+  ],
+  "after": [
+    "refused",
+    "connected"
+  ],
+  "keyword_lines": 3
+}

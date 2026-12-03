@@ -1,0 +1,13 @@
+{
+  "events": 72,
+  "countries": 6,
+  "days": 4,
+  "groups": {
+    "Australia": "higher",
+    "Brazil": "higher",
+    "Canada": "lower",
+    "Germany": "middle",
+    "Japan": "middle",
+    "USA": "lower"
+  }
+}

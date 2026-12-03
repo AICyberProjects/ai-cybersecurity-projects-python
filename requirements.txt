@@ -1,0 +1,6 @@
+# Reference versions exercised with Python 3.12.16 on Linux.
+numpy==2.3.5
+pandas==2.2.3
+scikit-learn==1.8.0
+joblib==1.5.3
+Pillow==13.0.0
