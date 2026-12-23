@@ -30,3 +30,10 @@ Six-project streamlined edition of the original book. The four-build companion f
 - The monitor waits between polls. The local TCP exercise gives loopback refusals
   three seconds to arrive. The event extension stores whole event counts as integers,
   and the review queue sorts numeric text by score.
+
+- Pre-publication portability correction (23 December 2026): the live TCP
+  test requires a real transition between listening and non-listening
+  endpoints. It accepts explicit refusal or a native timeout/in-progress
+  code for the non-listening endpoint, checks raw result codes, and separately
+  verifies classification of explicit refusals and unresolved errors. The
+  printed project implementation is unchanged.

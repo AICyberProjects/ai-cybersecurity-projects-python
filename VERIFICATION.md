@@ -50,3 +50,26 @@ A GitHub Actions workflow is prepared for Ubuntu, Windows and macOS with Python 
 Each runner prints the TCP before/after rows and native connection result codes.
 It has not been run on GitHub in this session; its future status is not part of the
 recorded reference coverage.
+
+## Pre-publication portability check (23 December 2026)
+
+The first public pull-request checks passed on Linux and Windows. On the macOS
+ARM64 runner (Python 3.12.10, matching all five direct dependencies), 51 of 52
+tests passed. The live Project 6 test expected a refusal but observed an
+unresolved outcome on the non-listening socket. The initial log did not show
+the numeric result code. The book already explains this distinction and
+instructs readers to retain the native outcome.
+
+The corrected test requires successful connections to the designated listening
+port, rejects successful connections to non-listening ports, and checks that
+a refusal has a refusal result code or an unresolved observation has a
+timeout/pending result code. Separate mocked outcomes verify classification
+of success, explicit refusals, timeouts and another error. Unexpected errors
+still fail with the full before/after table. No printed Python listing or
+reference result has been altered. Native re-verification of this correction
+is required before the v2.0.0 release.
+
+The corrected test suite also passed 52/52 on Linux x86_64 under Python
+3.12.16 with the five pinned dependencies on 23 December 2026. The standalone
+Project 6 run reproduced connected/refused and refused/connected with code 111.
+Windows and macOS must rerun the corrected commit before release.
