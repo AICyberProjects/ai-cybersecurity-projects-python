@@ -1,0 +1,7 @@
+country,mean_severity,event_count,cluster_id,relative_group
+Australia,0.8240833333333333,12,1,higher
+Brazil,0.75575,12,1,higher
+Canada,0.16958333333333334,12,0,lower
+Germany,0.4776666666666667,12,2,middle
+Japan,0.5204166666666666,12,2,middle
+USA,0.23216666666666666,12,0,lower

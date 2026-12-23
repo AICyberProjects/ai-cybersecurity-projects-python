@@ -1,0 +1,23 @@
+name: Companion checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python check_environment.py
+      - run: python -m unittest discover -s tests -v
+      - name: Record local TCP before/after on this runner
+        run: python project06_local_lab.py --output p6

@@ -1,0 +1,8 @@
+{
+  "frames": 10,
+  "comparisons": 9,
+  "flagged_comparisons": 1,
+  "pixel_threshold": 25,
+  "min_pixels": 1000,
+  "synthetic_input": true
+}

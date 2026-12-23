@@ -1,0 +1,3 @@
+host,port,status,result_code
+127.0.0.1,59247,refused,111
+127.0.0.1,48351,connected,0
