@@ -13,8 +13,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "115d15695d9801ff196ac21792dd13f87dd9d91d7a2ce659fd2b7947b410a3d6",
-      "bytes": 2311
+      "sha256": "3a30e7aa7bb1c58cb71b75226eb1eed278ac1c5dadaccc50be00b0baa618316f",
+      "bytes": 2729
     },
     {
       "path": "FIRST_EDITION_NOTES.md",
@@ -38,8 +38,8 @@
     },
     {
       "path": "VERIFICATION.md",
-      "sha256": "85f6f7b08195c86a31e868120e578504008dff465f871a4f36070f7cf38b0039",
-      "bytes": 3102
+      "sha256": "a79b7fc3d4d3ad2fc3f68bf3fd741afbf9553f530bce290f60f657d30d57456e",
+      "bytes": 4456
     },
     {
       "path": "check_environment.py",
@@ -213,8 +213,8 @@
     },
     {
       "path": "tests/test_projects.py",
-      "sha256": "c37873d30fb8e7c2be8784ca5a44daff5b447f5b6ccf8bdc8a66b31626b06888",
-      "bytes": 16539
+      "sha256": "07acb4e38d7aad2732a6ce4bdeb8afe2522eeccd60b5f81570897763e5309d55",
+      "bytes": 19234
     }
   ]
 }

@@ -3,6 +3,7 @@ builds.
 """
 
 import contextlib
+import errno
 import importlib
 import io
 import json
@@ -11,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import joblib
 import numpy as np
@@ -459,15 +461,76 @@ class NetworkTests(TemporaryProject):
     def test_actual_loopback_connections_and_retest(self):
         out = self.root / "network"
         before, after = network.run(out)
-        self.assertEqual(
-            before.status.tolist(), ["connected", "refused"]
+        # Live loopback must connect to the listening port and
+        # must not connect to the quiet port. A native stack
+        # may explicitly refuse or time out. Preserve the
+        # distinction; do not accept unrelated socket errors.
+        refusal_codes = {
+            errno.ECONNREFUSED,
+            getattr(errno, "WSAECONNREFUSED", 10061),
+            10061,
+        }
+        pending_codes = {
+            errno.ETIMEDOUT,
+            errno.EAGAIN,
+            errno.EWOULDBLOCK,
+            errno.EINPROGRESS,
+            10060,  # WSAETIMEDOUT
+            10035,  # WSAEWOULDBLOCK
+            10036,  # WSAEINPROGRESS
+        }
+        detail = (
+            "\nBefore:\n" + before.to_string(index=False)
+            + "\nAfter:\n" + after.to_string(index=False)
         )
-        self.assertEqual(
-            after.status.tolist(), ["refused", "connected"]
-        )
+        self.assertEqual(len(before), 2, detail)
+        self.assertEqual(len(after), 2, detail)
+        self.assertEqual(before.port.tolist(),
+                         after.port.tolist(), detail)
+        self.assertEqual(len(set(before.port)), 2, detail)
+        for frame, listening in [(before, 0), (after, 1)]:
+            self.assertEqual(
+                frame.host.tolist(), ["127.0.0.1"] * 2, detail
+            )
+            active = frame.iloc[listening]
+            quiet = frame.iloc[1 - listening]
+            self.assertEqual(active.status, "connected", detail)
+            self.assertEqual(active.result_code, 0, detail)
+            if quiet.status == "refused":
+                self.assertIn(quiet.result_code, refusal_codes,
+                              detail)
+            else:
+                self.assertEqual(quiet.status, "unresolved",
+                                 detail)
+                self.assertIn(quiet.result_code, pending_codes,
+                              detail)
         self.assertTrue(
             (out / "investigation.md").is_file()
         )
+
+        # Explicit refusal, timeout, and other error handling
+        # remain separately checked, even on a platform whose
+        # native quiet-port outcome is a timeout.
+        cases = [
+            (0, "connected"),
+            (errno.ECONNREFUSED, "refused"),
+            (10061, "refused"),
+            (errno.ETIMEDOUT, "unresolved"),
+            (errno.EWOULDBLOCK, "unresolved"),
+            (errno.EINVAL, "unresolved"),
+        ]
+        for code, expected in cases:
+            with self.subTest(code=code), patch(
+                "project06_local_lab.socket.socket"
+            ) as factory:
+                client = factory.return_value.__enter__.return_value
+                client.connect_ex.return_value = code
+                result = network.scan_ports("127.0.0.1", [12345])
+                self.assertEqual(result.iloc[0].status, expected)
+                self.assertEqual(result.iloc[0].result_code, code)
+                client.connect_ex.assert_called_once_with(
+                    ("127.0.0.1", 12345)
+                )
 
     def test_keyword_hits_keep_line_context(self):
         result = network.find_keywords(
